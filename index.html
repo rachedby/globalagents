@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlobalAgentConnect</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+    header {
+      background: #004AAD;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+    nav {
+      display: flex;
+      gap: 1.2rem;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #e0e0e0;
+    }
+    .hero {
+      padding: 6rem 2rem;
+      text-align: center;
+      background: linear-gradient(120deg, #004AAD, #0077cc);
+      color: white;
+    }
+    .hero a.button {
+      background: white;
+      color: #004AAD;
+      padding: 0.8rem 1.8rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 1.5rem;
+    }
+  </style>
+  <style>
+    /* AI Widget styles */
+    .ai-fab{position:fixed;right:16px;bottom:16px;background:#004AAD;color:#fff;border:none;border-radius:50%;width:56px;height:56px;box-shadow:0 8px 22px rgba(0,0,0,.2);cursor:pointer;font-size:22px}
+    .ai-panel{position:fixed;right:16px;bottom:84px;width:340px;max-height:70vh;background:#fff;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden}
+    .ai-panel header{background:#004AAD;color:#fff;padding:.8rem 1rem;font-weight:600}
+    .ai-chat{padding:10px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+    .ai-msg{padding:10px 12px;border-radius:10px;max-width:85%}
+    .ai-user{align-self:flex-end;background:#e7f0ff}
+    .ai-bot{align-self:flex-start;background:#f4f6f8}
+    .ai-input{display:flex;gap:8px;padding:10px;border-top:1px solid #eee}
+    .ai-input input{flex:1;padding:.6rem .8rem;border:1px solid #ddd;border-radius:8px}
+    .ai-input button{background:#004AAD;color:#fff;border:none;border-radius:8px;padding:.6rem .9rem;cursor:pointer}
+
+    /* Match results grid */
+    #matchResults{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:1000px;margin:20px auto 0}
+    .match-card{background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.06);padding:16px}
+    .badge{display:inline-block;background:#e7f0ff;color:#004AAD;border-radius:999px;padding:3px 10px;font-size:.8rem;margin-right:6px;margin-top:6px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GlobalAgentConnect</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#join">Join</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Connecting Real Estate Agents Worldwide</h2>
+      <p>Grow your network, build international relationships, and close global deals with confidence. GlobalAgentConnect is your new trusted partner in cross-border real estate collaboration.</p>
+      <a class="button" href="#email-form">Request Early Access</a>
+    </section>
+
+    <section style="padding: 3rem 2rem; background: #f0f4f8; text-align: center;">
+  <h2 style="color: #004AAD; margin-bottom: 1rem;">Why Join GlobalAgentConnect?</h2>
+  <p style="max-width: 700px; margin: 0 auto 2.5rem; color: #555;">Whether you're a boutique agent or part of a global firm, our platform helps you:</p>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; max-width: 1000px; margin: auto;">
+    <div style="flex: 1 1 240px; background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+      <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌍</div>
+      <h3 style="color: #004AAD; margin: 0 0 0.5rem; font-size: 1.1rem;">Expand Your Network</h3>
+      <p style="margin: 0; font-size: 0.95rem;">Connect with professionals across borders and grow your international reach.</p>
+    </div>
+    <div style="flex: 1 1 240px; background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+      <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔎</div>
+      <h3 style="color: #004AAD; margin: 0 0 0.5rem; font-size: 1.1rem;">Find the Right Partners</h3>
+      <p style="margin: 0; font-size: 0.95rem;">Filter by niche, language, and specialty to connect with the ideal agents.</p>
+    </div>
+    <div style="flex: 1 1 240px; background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+      <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔁</div>
+      <h3 style="color: #004AAD; margin: 0 0 0.5rem; font-size: 1.1rem;">Referral Tools</h3>
+      <p style="margin: 0; font-size: 0.95rem;">Send and receive referrals with confidence and transparency built-in.</p>
+    </div>
+    <div style="flex: 1 1 240px; background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+      <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔐</div>
+      <h3 style="color: #004AAD; margin: 0 0 0.5rem; font-size: 1.1rem;">Verified Trust</h3>
+      <p style="margin: 0; font-size: 0.95rem;">Gain credibility with digital credentials and peer-reviewed recognition.</p>
+    </div>
+    <div style="flex: 1 1 240px; background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+      <div style="font-size: 2rem; margin-bottom: 0.5rem;">📚</div>
+      <h3 style="color: #004AAD; margin: 0 0 0.5rem; font-size: 1.1rem;">Global Insights</h3>
+      <p style="margin: 0; font-size: 0.95rem;">Access tools and training from experienced agents worldwide.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 3rem 2rem; background: #ffffff; text-align: center;">
+  <h2 style="color: #004AAD; font-size: 2rem;">🔎 Find Agents by Country & Specialty</h2>
+  <p style="max-width: 700px; margin: 0 auto 2rem; color: #555;">Quickly browse real estate professionals by location and niche to match your client's needs or expand your network.</p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 1rem;">
+    <select id="countrySel" style="padding: 0.6rem 1rem; font-size: 1rem; border-radius: 8px; border: 1px solid #ccc;">
+      <option value="">🌍 Select Country</option>
+      <option>France</option>
+      <option>Spain</option>
+      <option>United States</option>
+      <option>United Arab Emirates</option>
+      <option>Germany</option>
+    </select>
+    <select id="nicheSel" style="padding: 0.6rem 1rem; font-size: 1rem; border-radius: 8px; border: 1px solid #ccc;">
+      <option value="">🏡 Select Niche</option>
+      <option>Luxury</option>
+      <option>Commercial</option>
+      <option>Vacation Rentals</option>
+      <option>Investment</option>
+      <option>Green/Eco</option>
+    </select>
+    <input id="langSel" placeholder="Languages (e.g. fr,en)" style="padding: 0.6rem 1rem; font-size: 1rem; border-radius: 8px; border: 1px solid #ccc;"/>
+    <button id="matchBtn" style="padding: 0.6rem 1.5rem; background: #004AAD; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">🤖 Find Matches (AI)</button>
+  </div>
+  <div id="matchResults"></div>
+</section>
+
+<section style="padding: 3rem 2rem; background: #f9f9f9; text-align: center;">
+  <h2 style="color: #004AAD;">🌟 Meet Our Agents</h2>
+  <p style="max-width: 700px; margin: 0 auto 2rem; color: #555;">A preview of some of the outstanding professionals you'll find inside GlobalAgentConnect.</p>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem;">
+    <div style="background: white; border-radius: 12px; padding: 1.5rem; width: 280px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+      <h3>🇪🇸 Ana López</h3>
+      <p>Madrid, Spain – Luxury & Vacation Rentals</p>
+      <p>Speaks: 🇪🇸 🇬🇧</p>
+    </div>
+    <div style="background: white; border-radius: 12px; padding: 1.5rem; width: 280px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+      <h3>🇺🇸 Marcus Hill</h3>
+      <p>Miami, USA – Investment & Commercial Properties</p>
+      <p>Speaks: 🇺🇸 🇧🇷</p>
+    </div>
+    <div style="background: white; border-radius: 12px; padding: 1.5rem; width: 280px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+      <h3>🇫🇷 Chloé Martin</h3>
+      <p>Paris, France – Boutique Homes & Green Projects</p>
+      <p>Speaks: 🇫🇷 🇬🇧</p>
+    </div>
+  </div>
+</section>
+
+    <section id="email-form" style="padding: 3rem 2rem; background: #ffffff; text-align: center;">
+      <h2 style="color: #004AAD;">Join Our Waitlist</h2>
+      <p style="max-width: 700px; margin: 0 auto 1rem; color: #555;">Be the first to know when we launch. Submit your email below to join our global network of real estate professionals.</p>
+      <form action="https://formsubmit.co/team@globalagentconnect.com" method="POST" style="max-width: 500px; margin: auto;">
+        <input type="email" name="email" placeholder="Enter your email" required style="padding: 0.7rem 1rem; width: 70%; border-radius: 6px; border: 1px solid #ccc; margin-bottom: 1rem;">
+        <br>
+        <button type="submit" style="padding: 0.7rem 2rem; background: #004AAD; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Join the Waitlist</button>
+      </form>
+    </section>
+    <!-- AI floating widget -->
+  <button class="ai-fab" id="aiFab" title="Ask AI">💬</button>
+  <div class="ai-panel" id="aiPanel" aria-hidden="true">
+    <header>AI Concierge • GlobalAgentConnect</header>
+    <div class="ai-chat" id="aiChat">
+      <div class="ai-msg ai-bot">Hi! I can answer questions, translate, and suggest partners. Tell me your market and niche.</div>
+    </div>
+    <div class="ai-input">
+      <input id="aiInput" placeholder="Ask in any language…" />
+      <button id="aiSend">Send</button>
+    </div>
+  </div>
+
+  </main>
+
+  <script>
+  // --- Language detection (browser hint) ---
+  const uiLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+
+  // --- AI widget toggling ---
+  const aiFab = document.getElementById('aiFab');
+  const aiPanel = document.getElementById('aiPanel');
+  const aiChat = document.getElementById('aiChat');
+  const aiInput = document.getElementById('aiInput');
+  const aiSend = document.getElementById('aiSend');
+
+  aiFab?.addEventListener('click', ()=>{
+    const visible = aiPanel.style.display === 'flex';
+    aiPanel.style.display = visible ? 'none' : 'flex';
+    aiPanel.setAttribute('aria-hidden', visible ? 'true' : 'false');
+  });
+
+  function appendMsg(text, who='bot'){
+    const div = document.createElement('div');
+    div.className = 'ai-msg ' + (who==='user'?'ai-user':'ai-bot');
+    div.textContent = text;
+    aiChat.appendChild(div);
+    aiChat.scrollTop = aiChat.scrollHeight;
+  }
+
+  async function callChatAPI(message){
+    try{
+      const r = await fetch('/api/chat',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          messages:[{role:'user', content: message + `
+
+[ui_lang=${uiLang}]`}]
+        })
+      });
+      if(!r.ok) throw new Error('no_api');
+      const data = await r.json();
+      return data.reply || '…';
+    }catch(e){
+      return 'AI service not connected yet. Deploy the serverless /api/chat endpoint on Vercel and add OPENAI_API_KEY.';
+    }
+  }
+
+  aiSend?.addEventListener('click', async ()=>{
+    const msg = aiInput.value.trim(); if(!msg) return;
+    appendMsg(msg,'user'); aiInput.value='';
+    const reply = await callChatAPI(msg);
+    appendMsg(reply,'bot');
+  });
+  aiInput?.addEventListener('keydown', (e)=>{ if(e.key==='Enter') aiSend.click(); });
+
+  // --- Matchmaking ---
+  const matchBtn = document.getElementById('matchBtn');
+  const matchResults = document.getElementById('matchResults');
+
+  function renderMatches(list){
+    matchResults.innerHTML='';
+    if(!list.length){ matchResults.innerHTML = '<p>No matches yet. Try another country or niche.</p>'; return; }
+    list.slice(0,3).forEach(a=>{
+      const card = document.createElement('div');
+      card.className='match-card';
+      card.innerHTML = `
+        <h3>${a.flag || ''} ${a.name || 'Agent'}</h3>
+        <p><strong>${a.city || ''}, ${a.country || ''}</strong></p>
+        <p>${(a.bio_short || a.bio || '').slice(0,160)}</p>
+        <div>${(a.niches||[]).map(n=>`<span class=\"badge\">${n}</span>`).join('')}</div>
+        <div>${(a.languages||[]).map(n=>`<span class=\"badge\">${n}</span>`).join('')}</div>
+      `;
+      matchResults.appendChild(card);
+    });
+  }
+
+  async function callMatchAPI(){
+    const country = document.getElementById('countrySel').value;
+    const niche = document.getElementById('nicheSel').value;
+    const languages = (document.getElementById('langSel').value||'').split(',').map(s=>s.trim()).filter(Boolean);
+    try{
+      const r = await fetch('/api/match',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ country, niche, languages, uiLang })
+      });
+      if(!r.ok) throw new Error('no_api');
+      const data = await r.json();
+      renderMatches((data.results||[]).slice(0,3));
+    }catch(e){
+      // Graceful fallback: demo with local sample data
+      const demo = [
+        { name:'Ana López', flag:'🇪🇸', country:'Spain', city:'Madrid', niches:['Luxury','Vacation Rentals'], languages:['es','en'], bio_short:'Luxury & holiday rentals specialist for Madrid and Costa del Sol.' },
+        { name:'Marcus Hill', flag:'🇺🇸', country:'United States', city:'Miami', niches:['Commercial','Investment'], languages:['en','pt'], bio_short:'Commercial & investment focus with LATAM investor network.' },
+        { name:'Chloé Martin', flag:'🇫🇷', country:'France', city:'Paris', niches:['Green','Boutique'], languages:['fr','en'], bio_short:'Boutique, eco‑friendly projects across Paris & Île‑de‑France.' }
+      ];
+      renderMatches(demo);
+    }
+  }
+  matchBtn?.addEventListener('click', callMatchAPI);
+  </script>
+
+
+  <footer style="text-align: center; padding: 2rem; background: #004AAD; color: white; font-size: 0.9rem;">
+    &copy; 2025 GlobalAgentConnect. All rights reserved.
+  </footer>
+</body>
+</html>
